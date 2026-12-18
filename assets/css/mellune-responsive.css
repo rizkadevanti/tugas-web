@@ -1,0 +1,707 @@
+/* ==========================================================================
+   Mellune Responsive & Micro-Interactions Stylesheet
+   ========================================================================== */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   1. Subtle Micro-Interactions & Animations
+   -------------------------------------------------------------------------- */
+
+@keyframes melluneFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes mellunePopIn {
+    from {
+        opacity: 0;
+        transform: scale(0.93) translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes melluneDropDown {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes melluneSoftPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.045);
+    }
+}
+
+/* Scroll reveal helper (activated by mellune-ui.js) */
+.mellune-reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mellune-reveal.mellune-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Smooth hover lift & image zoom on product / gallery / info cards */
+.produk-card,
+.card-produk,
+.galeri-card,
+.card-buket,
+.tutorial-card,
+.info-box,
+.kartu-alamat {
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.26s ease,
+                border-color 0.26s ease;
+}
+
+.produk-card:hover,
+.card-produk:hover,
+.galeri-card:hover,
+.card-buket:hover,
+.info-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 24px rgba(146, 112, 176, 0.16) !important;
+}
+
+.tutorial-card:hover,
+.kartu-alamat:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(146, 112, 176, 0.12);
+}
+
+.produk-card img,
+.card-produk .foto-produk,
+.galeri-card img,
+.card-buket img {
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.produk-card:hover img,
+.card-produk:hover .foto-produk,
+.galeri-card:hover img,
+.card-buket:hover img {
+    transform: scale(1.045);
+}
+
+/* Logo gentle tilt on hover */
+.logo-toko {
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.logo-toko:hover {
+    transform: scale(1.06) rotate(-3deg);
+}
+
+/* Buttons tactile transitions */
+.btn,
+.btn-mellune,
+.btn-custom,
+.btn-checkout,
+.btn-keranjang,
+.btn-cari,
+.btn-detail,
+.btn-pesan,
+.btn-kembali,
+.btn-belanja,
+.btn-ubah,
+.btn-hapus,
+.btn-favorit,
+.btn-popup {
+    transition: transform 0.18s ease,
+                box-shadow 0.2s ease,
+                background-color 0.2s ease,
+                color 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.btn-mellune:hover,
+.btn-custom:hover,
+.btn-checkout:hover,
+.btn-keranjang:hover,
+.btn-cari:hover,
+.btn-detail:hover,
+.btn-pesan:hover,
+.btn-belanja:hover {
+    transform: translateY(-1.5px);
+    box-shadow: 0 4px 12px rgba(146, 112, 176, 0.24);
+}
+
+.btn:active,
+.btn-mellune:active,
+.btn-custom:active,
+.btn-checkout:active,
+.btn-keranjang:active,
+.btn-cari:active,
+.btn-detail:active,
+.btn-pesan:active,
+.btn-popup:active {
+    transform: scale(0.97);
+}
+
+/* Sidebar link gentle slide */
+.app-sidebar .nav-link {
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.app-sidebar .nav-link:hover {
+    transform: translateX(3px);
+}
+
+/* Navbar links */
+.main-navbar a,
+.dropdown-toggle-produk,
+.navbar-custom a {
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dropdown-menu-produk.show,
+.dropdown-menu-produk.aktif {
+    animation: melluneDropDown 0.2s ease forwards;
+}
+
+/* Popup modal smooth pop */
+.popup-login-content {
+    animation: mellunePopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Soft attention pulse on discount badges */
+.badge.bg-danger,
+.badge-diskon {
+    display: inline-block;
+    animation: melluneSoftPulse 2.8s ease-in-out infinite;
+}
+
+/* Banner fade-in */
+#banner img {
+    animation: melluneFadeUp 0.55s ease forwards;
+}
+
+/* --------------------------------------------------------------------------
+   2. Mobile Menu Buttons, Topbar & Drawer Backdrop
+   -------------------------------------------------------------------------- */
+
+.mellune-mobile-menu-btn,
+.mellune-nav-toggle-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border: 1px solid rgba(146, 112, 176, 0.32);
+    background-color: #faf6fd;
+    color: #79549b;
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.mellune-mobile-menu-btn:hover,
+.mellune-nav-toggle-btn:hover {
+    background-color: #f0e4f8;
+    color: #6f5688;
+}
+
+.mellune-mobile-topbar {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #ffffff;
+    border-bottom: 1px solid #eadcf3;
+    padding: 10px 15px;
+    position: sticky;
+    top: 0;
+    z-index: 1040;
+    box-shadow: 0 2px 10px rgba(146, 112, 176, 0.08);
+}
+
+.mellune-mobile-topbar .mellune-brand-mini {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #79549b;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.mellune-mobile-topbar .mellune-brand-mini img {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.mellune-sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(40, 20, 60, 0.42);
+    backdrop-filter: blur(2px);
+    z-index: 1060;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+body.mellune-sidebar-open .mellune-sidebar-backdrop {
+    display: block;
+    opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   3. Responsive Rules: Tablet & Mobile (<= 991.98px)
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 991.98px) {
+    /* Off-canvas sidebar drawer for Admin & Customer Account pages */
+    .mellune-has-sidebar .mellune-mobile-menu-btn {
+        display: inline-flex;
+    }
+
+    .mellune-has-sidebar .mellune-mobile-topbar {
+        display: flex;
+    }
+
+    .mellune-has-sidebar .app-header {
+        position: sticky !important;
+        top: 0 !important;
+        height: auto !important;
+        z-index: 1045 !important;
+        display: block !important;
+    }
+
+    .mellune-has-sidebar .top-header,
+    .mellune-has-sidebar .main-header {
+        position: static !important;
+        top: auto !important;
+        left: auto !important;
+        width: 100% !important;
+        height: auto !important;
+    }
+
+    .mellune-has-sidebar .app-sidebar {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        bottom: 0 !important;
+        width: 265px !important;
+        max-width: 82vw !important;
+        height: 100vh !important;
+        z-index: 1070 !important;
+        transform: translateX(-105%) !important;
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+        box-shadow: 4px 0 24px rgba(80, 40, 110, 0.18) !important;
+    }
+
+    body.mellune-sidebar-open .app-sidebar {
+        transform: translateX(0) !important;
+    }
+
+    body.mellune-sidebar-open {
+        overflow: hidden;
+    }
+
+    .mellune-has-sidebar .app-main {
+        margin-left: 0 !important;
+        width: 100% !important;
+        padding-top: 6px;
+    }
+
+    /* Ensure tables in owner/customer pages always scroll cleanly */
+    .card-body > .table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   4. Responsive Rules: Mobile (<= 767.98px)
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 767.98px) {
+    /* Hide decorative top info bar on mobile so header stays slim & clean */
+    .top-header {
+        display: none !important;
+    }
+
+    /* Prevent giant sticky header from blocking half the screen while scrolling */
+    .app-header.sticky-top {
+        position: static !important;
+        box-shadow: 0 2px 10px rgba(146, 112, 176, 0.08);
+    }
+
+    .main-header {
+        padding: 10px 12px !important;
+        height: auto !important;
+        border-bottom: 1px solid #f0e8f5;
+    }
+
+    .main-header > .container-fluid {
+        flex-wrap: wrap !important;
+        gap: 10px;
+        padding-left: 2px;
+        padding-right: 2px;
+    }
+
+    .main-header .logo-toko {
+        width: 40px !important;
+        height: 40px !important;
+    }
+
+    .main-header h4 {
+        font-size: 1rem !important;
+        font-weight: 700;
+        color: #6f5688;
+    }
+
+    .main-header small {
+        font-size: 0.7rem !important;
+        display: block;
+        line-height: 1.1;
+    }
+
+    /* Clean compact account/cart links on row 1 right */
+    .main-header > .container-fluid > div:last-child {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    .main-header > .container-fluid > div:last-child a {
+        background: #faf6fd;
+        border: 1px solid #eadcf3;
+        border-radius: 999px;
+        padding: 5px 10px;
+        color: #6f5688 !important;
+        font-size: 12.5px;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    .mellune-has-sidebar .main-header > .container-fluid > div:last-child a {
+        background: rgba(255, 255, 255, 0.88);
+    }
+
+    /* Sleek full-width search bar on row 2 */
+    .main-header .w-50 {
+        order: 3;
+        width: 100% !important;
+        flex: 0 0 100%;
+    }
+
+    .main-header .w-50 .input-group {
+        background: #f7f3fa;
+        border-radius: 999px;
+        overflow: hidden;
+        border: 1px solid #e6d8f0;
+    }
+
+    .main-header .w-50 .form-control {
+        border: none;
+        background: transparent;
+        font-size: 13.5px;
+        padding: 8px 14px;
+        box-shadow: none;
+    }
+
+    .main-header .w-50 .btn {
+        border-radius: 0 999px 999px 0 !important;
+        padding: 6px 14px;
+    }
+
+    /* Storefront collapsible mobile navbar (toggled by hamburger button) */
+    .mellune-nav-toggle-btn {
+        display: inline-flex;
+    }
+
+    .main-navbar {
+        display: none;
+        background-color: #a989c2 !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .main-navbar.mellune-nav-open {
+        display: block;
+        animation: melluneDropDown 0.22s ease forwards;
+    }
+
+    .main-navbar > .container-fluid {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        justify-content: flex-start !important;
+        padding: 6px 12px 10px !important;
+        gap: 2px;
+    }
+
+    .main-navbar a,
+    .main-navbar .dropdown-toggle-produk {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        text-align: left;
+        padding: 10px 12px !important;
+        font-size: 14px !important;
+        border-radius: 8px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .main-navbar > .container-fluid > a:last-child {
+        border-bottom: none;
+    }
+
+    /* Inline dropdown inside collapsed mobile menu */
+    .main-navbar .dropdown-produk {
+        width: 100%;
+    }
+
+    .main-navbar .dropdown-menu-produk {
+        position: static !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        background-color: rgba(255, 255, 255, 0.94) !important;
+        border: none !important;
+        box-shadow: none !important;
+        margin: 4px 0 6px !important;
+        border-radius: 10px !important;
+        padding: 4px 6px !important;
+    }
+
+    .main-navbar .dropdown-menu-produk a {
+        border-bottom: none !important;
+        padding: 9px 12px !important;
+        font-size: 13.5px !important;
+        justify-content: flex-start !important;
+        gap: 8px;
+    }
+
+    /* Catalog pages (.navbar-custom: buket.php, aksesoris.php, pengenalan_custom.php) */
+    .navbar-custom {
+        padding: 12px 14px !important;
+        gap: 8px;
+    }
+
+    .navbar-custom .logo-mellune {
+        font-size: 20px !important;
+    }
+
+    .navbar-custom > div {
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px !important;
+        border-top: 1px solid #f2eaf7;
+        padding-top: 8px;
+        margin-top: 4px !important;
+        font-size: 13.5px;
+    }
+
+    .btn-kembali {
+        padding: 7px 12px !important;
+        font-size: 13px !important;
+        white-space: nowrap;
+    }
+
+    /* Account & Owner headers */
+    .app-content-header {
+        padding: 14px 4px 6px !important;
+    }
+
+    .app-content-header .d-flex {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .app-content .container-fluid.p-4 {
+        padding: 14px 12px !important;
+    }
+
+    /* Detail produk mobile */
+    .detail-card {
+        padding: 16px !important;
+    }
+
+    .detail-card .foto-produk,
+    .detail-card .foto-kosong {
+        height: 260px !important;
+    }
+
+    .detail-card .harga-produk {
+        font-size: 22px !important;
+    }
+
+    /* Checkout & Custom page */
+    .container.py-4 {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+    }
+
+    .alert-success-custom {
+        padding: 22px 14px !important;
+    }
+
+    .container-custom {
+        margin: 14px 10px !important;
+        padding: 20px 15px !important;
+    }
+
+    /* Pesanan filter & card header wrapping */
+    .card-header .d-flex {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    /* Owner dashboard info-box spacing */
+    .info-box {
+        margin-bottom: 12px;
+    }
+
+    /* Tables compact on mobile */
+    .table th,
+    .table td {
+        font-size: 13px;
+        white-space: nowrap;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   5. Responsive Rules: Small Phones (<= 575.98px)
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 575.98px) {
+    /* Storefront sections & crisp 2-column grid gutters */
+    main.app-main .row {
+        --bs-gutter-x: 0.65rem;
+    }
+
+    section.p-4 {
+        padding: 16px 10px !important;
+    }
+
+    section h3 {
+        font-size: 1.15rem;
+    }
+
+    .produk-card {
+        border-radius: 12px !important;
+    }
+
+    .produk-card img {
+        height: 145px !important;
+    }
+
+    .produk-card .p-3 {
+        padding: 10px !important;
+    }
+
+    .produk-card h5 {
+        font-size: 0.9rem !important;
+        line-height: 1.3;
+        margin-bottom: 4px;
+    }
+
+    .produk-card p {
+        font-size: 0.88rem;
+        margin-bottom: 0;
+    }
+
+    /* Catalog cards (buket.php & aksesoris.php) */
+    .card-produk .foto-produk {
+        height: 155px !important;
+    }
+
+    .card-produk .isi-produk {
+        padding: 11px !important;
+    }
+
+    .header-aksesoris,
+    .header-buket {
+        padding: 30px 14px !important;
+    }
+
+    .header-aksesoris h1,
+    .header-buket h1 {
+        font-size: 1.5rem !important;
+    }
+
+    /* Cart items */
+    .keranjang-card .foto-produk,
+    .keranjang-card .foto-kosong {
+        width: 72px !important;
+        height: 72px !important;
+    }
+
+    .keranjang-card .jumlah-input {
+        width: 68px !important;
+        padding: 6px !important;
+    }
+
+    /* Auth cards (login & register) */
+    .card-body[style*="padding: 35px"] {
+        padding: 24px 18px !important;
+    }
+
+    /* Detail product action buttons full width on small phones */
+    .detail-card .btn-checkout,
+    .detail-card .btn-keranjang {
+        flex: 1 1 100%;
+        text-align: center;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   6. Accessibility: Reduced Motion
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .mellune-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
